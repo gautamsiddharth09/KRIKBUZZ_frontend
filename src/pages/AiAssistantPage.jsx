@@ -3,10 +3,16 @@ import {
   MessageSquareText,
   Activity,
 } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
 
 import AiChatPanel from '../components/ai/AiChatPanel.jsx';
 
 export default function AiAssistantPage() {
+  const navigate = useNavigate();
+  // On the standalone assistant page there is no inline feed, so a ball chip
+  // deep-links to the match centre with the cited delivery highlighted.
+  const revealBall = (seq) => navigate(`/match/demo?ball=${seq}`);
+
   return (
     <main className="mx-auto flex min-h-[100dvh] w-full max-w-md flex-col gap-2 px-2.5 pt-1.5 pb-3 sm:max-w-2xl sm:gap-3 sm:px-4 sm:pt-2.5 sm:pb-4 lg:max-w-3xl lg:justify-start lg:gap-3.5 lg:pt-4 lg:pb-6">
 
@@ -56,7 +62,7 @@ export default function AiAssistantPage() {
         </div>
 
         <div className="flex min-h-0 flex-1 flex-col p-1.5 sm:p-3">
-          <AiChatPanel matchId="demo" compact />
+          <AiChatPanel matchId="demo" compact onCitationClick={revealBall} />
         </div>
 
       </section>

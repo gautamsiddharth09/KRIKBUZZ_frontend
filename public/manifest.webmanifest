@@ -1,0 +1,20 @@
+{
+  "name": "Krikbuzz Live — Every Ball. Every Moment.",
+  "short_name": "Krikbuzz Live",
+  "description": "Realtime cricket match centre with ball-by-ball AI commentary, catch-up replay and wicket alerts.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#080B10",
+  "theme_color": "#080B10",
+  "categories": ["sports", "entertainment"],
+  "icons": [
+    {
+      "src": "/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

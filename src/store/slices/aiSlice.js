@@ -27,12 +27,18 @@ export const askMatch = createAsyncThunk(
   'ai/ask',
   async ({ matchId, question }, { rejectWithValue }) => {
     try {
-      return { question, answer: await aiService.ask(matchId, question) };
+      return { question, ...(await aiService.ask(matchId, question)) };
     } catch (error) {
       return rejectWithValue(error.message);
     }
   },
 );
+
+/**
+ * Commentary is keyed by (matchId, seq), not seq alone: two matches can share
+ * the same sequence number, and replay + live events can overlap on reconnect.
+ */
+const commentaryKey = (item) => `${item.matchId || ''}:${item.seq}`;
 
 const aiSlice = createSlice({
   name: 'ai',
@@ -45,14 +51,26 @@ const aiSlice = createSlice({
     commentaryReceived(state, action) {
       const item = action.payload;
       if (!item || !Number.isFinite(item.seq)) return;
+      // Adopt the active match when a live/replayed note arrives before the
+      // initial HTTP hydrate finishes, so fast deliveries are never dropped.
+      if (!state.matchId && item.matchId) state.matchId = item.matchId;
       if (state.matchId && item.matchId && item.matchId !== state.matchId) return;
-      if (state.commentary.some((entry) => entry.seq === item.seq)) return;
+      const key = commentaryKey(item);
+      if (state.commentary.some((entry) => commentaryKey(entry) === key)) return;
       state.commentary.unshift(item);
       state.commentary.sort((a, b) => b.seq - a.seq);
       state.commentary = state.commentary.slice(0, 60);
     },
     commentaryHydrated(state, action) {
-      state.commentary = action.payload;
+      const { matchId, items } = Array.isArray(action.payload)
+        ? { matchId: state.matchId, items: action.payload }
+        : action.payload;
+      state.matchId = matchId || state.matchId;
+      state.commentary = (items || []).map((item) => ({
+        ...item,
+        matchId: item.matchId || matchId,
+        source: item.source || (item.status === 'failed' ? 'deterministic-fallback' : 'gemini'),
+      }));
     },
     conversationCleared(state) {
       state.conversation = [];
@@ -67,11 +85,13 @@ const aiSlice = createSlice({
   extraReducers: (builder) => {
     builder
       .addCase(fetchCommentary.fulfilled, (state, action) => {
-        state.matchId = action.meta.arg;
+        const matchId = action.meta.arg;
+        state.matchId = matchId;
         state.commentary = action.payload.map((item) => ({
+          matchId,
           seq: item.seq,
           text: item.text,
-          source: item.status === 'failed' ? 'deterministic-fallback' : 'gemini',
+          source: item.source || (item.status === 'failed' ? 'deterministic-fallback' : 'gemini'),
           generatedAt: item.generatedAt,
         }));
       })
@@ -85,6 +105,7 @@ const aiSlice = createSlice({
         state.conversation.push({
           role: 'assistant',
           text: action.payload.answer,
+          citations: action.payload.citations || [],
           at: Date.now(),
           grounded: true,
         });

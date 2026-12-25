@@ -1,18 +1,41 @@
+import { useEffect, useRef } from 'react';
 import { motion } from 'framer-motion';
 import { AlertOctagon } from 'lucide-react';
 import { BALL_STYLES } from '../../utils/constants.js';
 import { ballLabel, ballTone, cn, formatClock, resultOf } from '../../utils/format.js';
 import AiCommentaryLabel from './AiCommentaryLabel.jsx';
 
-export default function CommentaryItem({ ball, aiText, aiSource }) {
+/**
+ * A single ball in the commentary timeline.
+ * - `id="ball-seq-<seq>"` is the scroll/link target for [Ball #<seq>] citations.
+ * - When highlighted from a voice/typed answer, the card scrolls into view and
+ *   flashes a ring so the cited delivery is unmistakable on both mobile & desktop.
+ */
+export default function CommentaryItem({ ball, aiText, aiSource, highlighted = false, highlightKey = 0 }) {
   const tone = ballTone(ball);
+  const itemRef = useRef(null);
+  const lastKeyRef = useRef(highlightKey);
+
+  useEffect(() => {
+    if (!highlighted || !itemRef.current) return;
+    // Only scroll on a fresh citation click, not when a stale highlight clears.
+    if (lastKeyRef.current === highlightKey) return;
+    lastKeyRef.current = highlightKey;
+    itemRef.current.scrollIntoView?.({ behavior: 'smooth', block: 'center' });
+  }, [highlighted, highlightKey]);
 
   return (
     <motion.li
+      ref={itemRef}
       layout
+      id={`ball-seq-${ball.seq}`}
+      data-ball-seq={ball.seq}
       initial={{ opacity: 0, x: -12 }}
       animate={{ opacity: 1, x: 0 }}
-      className="relative border-l border-white/[0.06] pb-5 pl-6 last:border-transparent"
+      className={cn(
+        'relative scroll-mt-24 border-l border-white/[0.06] pb-5 pl-6 transition-colors last:border-transparent',
+        highlighted && 'rounded-xl border-lime/50 bg-lime/[0.07] ring-2 ring-lime/40',
+      )}
     >
       <span className={cn('absolute -left-[9px] top-0 grid h-[18px] w-[18px] place-items-center rounded-full border text-[9px] font-bold', BALL_STYLES[tone])}>
         {ballLabel(ball)}

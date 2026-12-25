@@ -48,3 +48,13 @@ export const selectChat = (state) => state.chat;
 export const selectMessages = (state) => state.chat.messages;
 export const selectAi = (state) => state.ai;
 export const selectCommentary = (state) => state.ai.commentary;
+
+/**
+ * Match-scoped commentary lookup. Replay, live socket events and the HTTP
+ * hydrate all share one array, so the timeline must ignore notes from another
+ * match even when their seq happens to collide.
+ */
+export const makeSelectCommentary = (matchId) =>
+  createSelector([selectCommentary], (items) =>
+    items.filter((item) => !item.matchId || item.matchId === matchId),
+  );

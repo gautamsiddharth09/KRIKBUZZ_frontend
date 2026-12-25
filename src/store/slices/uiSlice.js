@@ -6,6 +6,13 @@ const initialState = {
   connection: 'connecting', // connecting | connected | reconnecting | disconnected
   sidebarOpen: false,
   toasts: [],
+  // Metro / Tunnel state: offline flag and the reconnect catch-up summary.
+  metro: 'online', // online | offline | reconnecting
+  catchUp: null,
+  // Voice Ask / Push capability status for graceful in-app fallbacks.
+  pushStatus: 'idle', // idle | subscribed | denied | unsupported | error
+  highlightedBallSeq: null,
+  highlightedBallAt: 0,
 };
 
 const uiSlice = createSlice({
@@ -30,8 +37,35 @@ const uiSlice = createSlice({
     toastRemoved(state, action) {
       state.toasts = state.toasts.filter((toast) => toast.id !== action.payload);
     },
+    metroStatusChanged(state, action) {
+      state.metro = action.payload;
+    },
+    catchUpChanged(state, action) {
+      state.catchUp = action.payload;
+    },
+    catchUpDismissed(state) {
+      state.catchUp = null;
+    },
+    pushStatusChanged(state, action) {
+      state.pushStatus = action.payload;
+    },
+    ballHighlighted(state, action) {
+      const seq = action.payload?.seq ?? null;
+      state.highlightedBallSeq = seq;
+      state.highlightedBallAt = seq ? Date.now() : 0;
+    },
   },
 });
 
-export const { connectionChanged, sidebarToggled, toastAdded, toastRemoved } = uiSlice.actions;
+export const {
+  connectionChanged,
+  sidebarToggled,
+  toastAdded,
+  toastRemoved,
+  metroStatusChanged,
+  catchUpChanged,
+  catchUpDismissed,
+  pushStatusChanged,
+  ballHighlighted,
+} = uiSlice.actions;
 export default uiSlice.reducer;

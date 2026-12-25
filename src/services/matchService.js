@@ -11,8 +11,8 @@ export const matchService = {
     return data.match;
   },
 
-  async balls(id, since = 0) {
-    const { data } = await api.get(`/api/matches/${id}/balls`, { params: { since } });
+  async balls(id, since = 0, limit = 200) {
+    const { data } = await api.get(`/api/matches/${id}/balls`, { params: { since, limit } });
     return data.balls;
   },
 

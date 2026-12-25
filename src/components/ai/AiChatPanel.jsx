@@ -1,8 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { Bot, RotateCcw, SendHorizonal, Sparkles } from 'lucide-react';
+import { Bot, Mic, RotateCcw, SendHorizonal, Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { useAppDispatch, useAppSelector } from '../../store/hooks.js';
 import { selectAi } from '../../store/selectors.js';
 import { askMatch, conversationCleared, userQuestionAdded } from '../../store/slices/aiSlice.js';
+import { toastAdded } from '../../store/slices/uiSlice.js';
+import { speechService } from '../../services/speechService.js';
 import { Card, CardHeader } from '../common/Card.jsx';
 import Button from '../common/Button.jsx';
 import EmptyState from '../common/EmptyState.jsx';
@@ -11,12 +13,16 @@ import SuggestedQuestions from './SuggestedQuestions.jsx';
 import AiTypingIndicator from './AiTypingIndicator.jsx';
 import { cn } from '../../utils/format.js';
 
-export default function AiChatPanel({ matchId = 'demo', className, compact = false }) {
+export default function AiChatPanel({ matchId = 'demo', className, compact = false, onCitationClick }) {
   const dispatch = useAppDispatch();
   const ai = useAppSelector(selectAi);
   const [input, setInput] = useState('');
+  const [listening, setListening] = useState(false);
+  const [interim, setInterim] = useState('');
+  const [ttsEnabled, setTtsEnabled] = useState(false);
   const scrollRef = useRef(null);
   const inputRef = useRef(null);
+  const recognitionRef = useRef(null);
 
   const scrollChatToBottom = useCallback((behavior = 'auto') => {
     const el = scrollRef.current;
@@ -50,14 +56,28 @@ export default function AiChatPanel({ matchId = 'demo', className, compact = fal
     }
   }, []);
 
+  // Stop mic/TTS when navigating away so no background audio or permission
+  // prompt survives a route change.
+  useEffect(
+    () => () => {
+      recognitionRef.current?.stop?.();
+      speechService.stopSpeaking();
+    },
+    [],
+  );
+
   const ask = useCallback(
-    (question) => {
+    async (question) => {
       const clean = String(question || '').trim();
       if (!clean || ai.loading) return;
 
       dispatch(userQuestionAdded(clean));
-      dispatch(askMatch({ matchId, question: clean }));
       setInput('');
+      const result = await dispatch(askMatch({ matchId, question: clean }));
+      // TTS runs only after the answer arrives and is never awaited by the feed.
+      if (ttsEnabled && askMatch.fulfilled.match(result) && result.payload?.answer) {
+        speechService.speak(result.payload.answer);
+      }
 
       const isMobile =
         typeof window !== 'undefined' &&
@@ -68,8 +88,51 @@ export default function AiChatPanel({ matchId = 'demo', className, compact = fal
 
       requestAnimationFrame(() => scrollChatToBottom('smooth'));
     },
-    [ai.loading, dispatch, matchId, scrollChatToBottom],
+    [ai.loading, dispatch, matchId, scrollChatToBottom, ttsEnabled],
   );
+
+  const toggleMic = useCallback(() => {
+    if (listening) {
+      recognitionRef.current?.stop?.();
+      setListening(false);
+      setInterim('');
+      return;
+    }
+    if (!speechService.isVoiceSupported()) {
+      dispatch(toastAdded({ type: 'info', message: 'Voice input is unsupported here — type your question instead' }));
+      return;
+    }
+    const recognition = speechService.startListening({
+      onInterim: (text) => setInterim(text),
+      onResult: (transcript) => {
+        setInterim('');
+        ask(transcript);
+      },
+      onError: (error) => {
+        setListening(false);
+        setInterim('');
+        if (error !== 'no-speech' && error !== 'aborted') {
+          dispatch(toastAdded({ type: 'info', message: 'Microphone unavailable — type your question instead' }));
+        }
+      },
+      onEnd: () => {
+        setListening(false);
+        setInterim('');
+      },
+    });
+    recognitionRef.current = recognition;
+    if (recognition) setListening(true);
+  }, [ask, dispatch, listening]);
+
+  const toggleTts = () => {
+    const next = !ttsEnabled;
+    setTtsEnabled(next);
+    if (!next) speechService.stopSpeaking();
+    else if (!speechService.isTtsSupported()) {
+      dispatch(toastAdded({ type: 'info', message: 'Spoken answers are not supported in this browser' }));
+      setTtsEnabled(false);
+    }
+  };
 
   return (
     <Card
@@ -127,11 +190,18 @@ export default function AiChatPanel({ matchId = 'demo', className, compact = fal
           />
         ) : (
           ai.conversation.map((message, index) => (
-            <AiMessage key={`${message.at}-${index}`} message={message} />
+            <AiMessage key={`${message.at}-${index}`} message={message} onCitationClick={onCitationClick} />
           ))
         )}
         {ai.loading && <AiTypingIndicator />}
       </div>
+
+      {listening && (
+        <p className="mt-1.5 flex items-center gap-1.5 text-[11px] text-violetGlow-soft" role="status">
+          <span className="h-2 w-2 animate-live-pulse rounded-full bg-violetGlow" aria-hidden="true" />
+          {interim ? `Listening: “${interim}”` : 'Listening… ask about runs, wickets or the last over'}
+        </p>
+      )}
 
       {!ai.conversation.length && (
         <div className="mt-2.5 shrink-0">
@@ -160,6 +230,36 @@ export default function AiChatPanel({ matchId = 'demo', className, compact = fal
           enterKeyHint="send"
           className="h-10 min-w-0 flex-1 rounded-full border border-violetGlow/20 bg-ink-900/90 px-3.5 text-base text-body placeholder:text-muted/60 transition-colors focus:border-violetGlow/60 focus:bg-ink-900 focus:outline-none focus:ring-2 focus:ring-violetGlow/15 sm:h-9 sm:text-xs"
         />
+        <button
+          type="button"
+          onClick={toggleMic}
+          aria-label={listening ? 'Stop voice input' : 'Ask by voice'}
+          aria-pressed={listening}
+          title={listening ? 'Stop listening' : 'Voice Ask The Match'}
+          className={cn(
+            'grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors sm:h-9 sm:w-9',
+            listening
+              ? 'border-violetGlow bg-violetGlow/20 text-violetGlow-soft'
+              : 'border-violetGlow/25 bg-violetGlow/10 text-violetGlow-soft hover:bg-violetGlow/20',
+          )}
+        >
+          <Mic className="h-3.5 w-3.5" aria-hidden="true" />
+        </button>
+        <button
+          type="button"
+          onClick={toggleTts}
+          aria-label={ttsEnabled ? 'Turn off spoken answers' : 'Turn on spoken answers'}
+          aria-pressed={ttsEnabled}
+          title={ttsEnabled ? 'Spoken answers on' : 'Read answers aloud'}
+          className={cn(
+            'grid h-10 w-10 shrink-0 place-items-center rounded-full border transition-colors sm:h-9 sm:w-9',
+            ttsEnabled
+              ? 'border-lime/40 bg-lime/10 text-lime'
+              : 'border-white/[0.08] bg-ink-900/80 text-muted hover:text-body',
+          )}
+        >
+          {ttsEnabled ? <Volume2 className="h-3.5 w-3.5" aria-hidden="true" /> : <VolumeX className="h-3.5 w-3.5" aria-hidden="true" />}
+        </button>
         <Button
           type="submit"
           variant="violet"

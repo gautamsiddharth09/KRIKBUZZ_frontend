@@ -23,6 +23,9 @@ export function SocketProvider({ children }) {
   const dispatch = useAppDispatch();
   const [connected, setConnected] = useState(false);
   const socketRef = useRef(null);
+  // Dedupe in-app wicket alerts by matchId:seq so replay on reconnect never
+  // spams toasts when the browser has denied Web Push permission.
+  const wicketToastKeys = useRef(new Set());
   // A primitive dependency: match objects change on every ball, but the id does not.
   const selectedMatchId = useAppSelector((state) => state.match.selectedMatch?.matchId || DEMO_MATCH_ID);
   const token = useAppSelector((state) => state.auth.token);
@@ -57,6 +60,23 @@ export function SocketProvider({ children }) {
       dispatch(ballReceived(ball));
       if (ball.score) {
         dispatch(matchUpdated({ matchId: ball.matchId, ...ball.score }));
+      }
+      // Graceful fallback for denied/unsupported Web Push: an in-app wicket
+      // toast, deduped per (matchId, seq). Zero network/LLM work on this path.
+      if (ball.isWicket && Number.isFinite(ball.seq)) {
+        const key = `${ball.matchId}:${ball.seq}`;
+        const pushAllowed =
+          typeof Notification !== 'undefined' &&
+          Notification.permission === 'granted' &&
+          store.getState().ui.pushStatus === 'subscribed';
+        if (!pushAllowed && !wicketToastKeys.current.has(key)) {
+          wicketToastKeys.current.add(key);
+          if (wicketToastKeys.current.size > 60) wicketToastKeys.current.delete(wicketToastKeys.current.values().next().value);
+          dispatch(toastAdded({
+            type: 'info',
+            message: `Wicket! ${ball.batsman || 'Batter'} out · Ball #${ball.seq} (Over ${ball.over}.${ball.ball})`,
+          }));
+        }
       }
     };
     const onScore = (payload) => {
