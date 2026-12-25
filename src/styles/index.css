@@ -1,0 +1,151 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background-color: #080b10;
+  background-image:
+    radial-gradient(circle at 12% -10%, rgba(183, 243, 74, 0.07), transparent 34rem),
+    radial-gradient(circle at 92% 4%, rgba(167, 139, 250, 0.07), transparent 32rem);
+  overflow-x: clip;
+}
+
+/* Fixed background attachments cause scroll jank on iOS Safari. */
+@media (min-width: 640px) {
+  body {
+    background-attachment: fixed;
+  }
+}
+
+/* App-like touch behaviour on phones without affecting desktop hover/click. */
+button,
+a,
+input,
+[role="tab"],
+[role="radio"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+::selection {
+  background: rgba(183, 243, 74, 0.28);
+  color: #f8fafc;
+}
+
+/* Refined scrollbars — custom CSS is limited to visual effects. */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: #1c2632 transparent;
+}
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+*::-webkit-scrollbar-thumb {
+  background: #1c2632;
+  border-radius: 9999px;
+}
+*::-webkit-scrollbar-thumb:hover {
+  background: #2b3948;
+}
+
+:focus-visible {
+  outline: 2px solid #b7f34a;
+  outline-offset: 2px;
+}
+
+@layer components {
+  .surface {
+    @apply rounded-2xl border border-white/[0.06] bg-ink-800 shadow-card;
+  }
+
+  .surface-elevated {
+    @apply rounded-2xl border border-white/[0.08] bg-ink-700 shadow-card;
+  }
+
+  .section-title {
+    @apply font-display text-lg font-semibold tracking-tight text-body sm:text-xl;
+  }
+
+  .eyebrow {
+    @apply text-[10px] font-bold uppercase tracking-[0.2em] text-muted;
+  }
+
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Stadium-style fine grid used sparingly behind the scoreboard hero. */
+.stadium-grid {
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 32px 32px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.text-gradient-lime {
+  background: linear-gradient(100deg, #f8fafc 10%, #b7f34a 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-violet {
+  background: linear-gradient(100deg, #f8fafc 10%, #a78bfa 95%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.skeleton {
+  position: relative;
+  overflow: hidden;
+  background: #1c2632;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  animation: shimmer 1.6s infinite;
+}
+
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,152 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" fill="none" preserveAspectRatio="xMidYMid slice">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070A0F" />
+      <stop offset="0.55" stop-color="#0D1420" />
+      <stop offset="1" stop-color="#080B10" />
+    </linearGradient>
+    <radialGradient id="limeAura" cx="0" cy="0" r="1" gradientTransform="translate(1310 390) rotate(90) scale(470 560)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#B7F34A" stop-opacity="0.32" />
+      <stop offset="0.55" stop-color="#B7F34A" stop-opacity="0.08" />
+      <stop offset="1" stop-color="#B7F34A" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="violetAura" cx="0" cy="0" r="1" gradientTransform="translate(960 220) rotate(90) scale(360 520)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#A78BFA" stop-opacity="0.28" />
+      <stop offset="0.6" stop-color="#A78BFA" stop-opacity="0.06" />
+      <stop offset="1" stop-color="#A78BFA" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#E6FFC0" stop-opacity="0.24" />
+      <stop offset="0.45" stop-color="#B7F34A" stop-opacity="0.07" />
+      <stop offset="1" stop-color="#B7F34A" stop-opacity="0" />
+    </linearGradient>
+    <radialGradient id="field" cx="0" cy="0" r="1" gradientTransform="translate(1120 690) rotate(90) scale(370 740)" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#235636" />
+      <stop offset="0.6" stop-color="#123020" />
+      <stop offset="1" stop-color="#09150F" />
+    </radialGradient>
+    <linearGradient id="pitch" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#D9C89C" stop-opacity="0.72" />
+      <stop offset="1" stop-color="#8E7F5C" stop-opacity="0.55" />
+    </linearGradient>
+    <linearGradient id="trail" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#B7F34A" stop-opacity="0" />
+      <stop offset="0.65" stop-color="#B7F34A" stop-opacity="0.45" />
+      <stop offset="1" stop-color="#E7FFBA" stop-opacity="1" />
+    </linearGradient>
+    <linearGradient id="stand" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#16202C" />
+      <stop offset="1" stop-color="#0C121A" />
+    </linearGradient>
+    <pattern id="crowd" width="18" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="4" cy="4" r="1.4" fill="#F8FAFC" fill-opacity="0.14" />
+      <circle cx="12" cy="3" r="1.1" fill="#B7F34A" fill-opacity="0.22" />
+      <circle cx="8" cy="10" r="1.2" fill="#A78BFA" fill-opacity="0.2" />
+      <circle cx="16" cy="11" r="1" fill="#F8FAFC" fill-opacity="0.1" />
+    </pattern>
+    <filter id="softGlow" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur stdDeviation="18" />
+    </filter>
+    <filter id="ballGlow" x="-150%" y="-150%" width="400%" height="400%">
+      <feGaussianBlur stdDeviation="10" />
+    </filter>
+  </defs>
+
+  <!-- Night sky and ambient glow -->
+  <rect width="1600" height="900" fill="url(#sky)" />
+  <rect width="1600" height="900" fill="url(#limeAura)" />
+  <rect width="1600" height="900" fill="url(#violetAura)" />
+
+  <!-- Distant floodlight towers -->
+  <g opacity="0.95">
+    <g transform="translate(760 96)">
+      <path d="M18 470 L30 0 L42 470 Z" fill="#182230" />
+      <rect x="-18" y="-16" width="96" height="34" rx="5" fill="#263446" />
+      <g fill="#F4FFDC">
+        <circle cx="-4" cy="1" r="4" /><circle cx="12" cy="1" r="4" /><circle cx="28" cy="1" r="4" /><circle cx="44" cy="1" r="4" /><circle cx="60" cy="1" r="4" />
+        <circle cx="-4" cy="12" r="4" /><circle cx="12" cy="12" r="4" /><circle cx="28" cy="12" r="4" /><circle cx="44" cy="12" r="4" /><circle cx="60" cy="12" r="4" />
+      </g>
+      <ellipse cx="30" cy="6" rx="58" ry="26" fill="#E6FFC0" fill-opacity="0.24" filter="url(#softGlow)" />
+      <path d="M-30 18 L310 640 L-170 640 Z" fill="url(#beam)" />
+    </g>
+    <g transform="translate(1350 72)">
+      <path d="M16 490 L28 0 L40 490 Z" fill="#182230" />
+      <rect x="-20" y="-14" width="96" height="32" rx="5" fill="#263446" />
+      <g fill="#F4FFDC">
+        <circle cx="-6" cy="2" r="4" /><circle cx="10" cy="2" r="4" /><circle cx="26" cy="2" r="4" /><circle cx="42" cy="2" r="4" /><circle cx="58" cy="2" r="4" />
+        <circle cx="-6" cy="12" r="4" /><circle cx="10" cy="12" r="4" /><circle cx="26" cy="12" r="4" /><circle cx="42" cy="12" r="4" /><circle cx="58" cy="12" r="4" />
+      </g>
+      <ellipse cx="28" cy="6" rx="60" ry="26" fill="#E6FFC0" fill-opacity="0.3" filter="url(#softGlow)" />
+      <path d="M-40 18 L240 680 L-340 680 Z" fill="url(#beam)" />
+    </g>
+  </g>
+
+  <!-- Stadium bowl and crowd tiers -->
+  <path d="M400 470 C640 360 1260 350 1600 450 L1600 680 L400 680 Z" fill="url(#stand)" />
+  <path d="M400 470 C640 360 1260 350 1600 450 L1600 620 C1240 530 670 545 400 640 Z" fill="url(#crowd)" />
+  <path d="M400 470 C640 360 1260 350 1600 450" stroke="#B7F34A" stroke-opacity="0.18" stroke-width="2" />
+  <path d="M430 545 C700 440 1270 430 1600 520" stroke="#F8FAFC" stroke-opacity="0.07" stroke-width="2" />
+  <path d="M430 595 C700 495 1270 485 1600 570" stroke="#F8FAFC" stroke-opacity="0.06" stroke-width="2" />
+
+  <!-- Outfield -->
+  <path d="M320 900 C420 650 700 560 1120 560 C1400 560 1560 640 1600 760 L1600 900 Z" fill="url(#field)" />
+  <g opacity="0.16" stroke="#A9E27A" stroke-width="34">
+    <path d="M610 900 C760 700 1080 620 1500 660" />
+    <path d="M880 900 C970 740 1200 660 1580 720" />
+  </g>
+  <path d="M340 900 C450 675 720 590 1120 590 C1390 590 1540 655 1600 760" stroke="#B7F34A" stroke-opacity="0.32" stroke-width="3" />
+
+  <!-- Pitch in perspective -->
+  <path d="M1028 622 L1150 622 L1204 900 L972 900 Z" fill="url(#pitch)" />
+  <path d="M1052 625 L1126 625 L1166 900 L1010 900 Z" fill="#E7D9B4" fill-opacity="0.14" />
+  <g stroke="#F8FAFC" stroke-opacity="0.4" stroke-width="2">
+    <path d="M1018 672 L1160 672" />
+    <path d="M998 840 L1188 840" />
+  </g>
+
+  <!-- Ball flight trail -->
+  <path d="M720 300 C880 250 1070 330 1235 470" stroke="url(#trail)" stroke-width="5" stroke-linecap="round" />
+  <path d="M760 320 C920 280 1080 355 1235 470" stroke="url(#trail)" stroke-width="1.5" stroke-opacity="0.6" stroke-linecap="round" />
+
+  <!-- Batsman silhouette (right of centre) -->
+  <g transform="translate(1265 390)">
+    <!-- Rim light -->
+    <g stroke="#B7F34A" stroke-opacity="0.32" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M22 58 C40 52 56 62 60 82 L78 168" stroke-width="16" />
+      <path d="M-12 172 L-40 292" stroke-width="20" />
+      <path d="M62 168 L104 288" stroke-width="20" />
+    </g>
+    <!-- Body -->
+    <circle cx="20" cy="34" r="23" fill="#070A0F" />
+    <path d="M2 60 C16 50 44 52 56 70 L74 168 C58 184 16 186 -6 170 Z" fill="#070A0F" />
+    <path d="M-6 168 L-42 294 L-16 300 L20 184 Z" fill="#070A0F" />
+    <path d="M54 166 L108 290 L134 282 L78 160 Z" fill="#070A0F" />
+    <path d="M4 72 L-34 128 L-12 148 L24 98 Z" fill="#070A0F" />
+    <path d="M46 74 L92 114 L74 138 L36 100 Z" fill="#070A0F" />
+    <!-- Bat raised -->
+    <path d="M86 112 L132 8 L152 16 L108 124 Z" fill="#0A0E14" stroke="#B7F34A" stroke-opacity="0.35" stroke-width="2" />
+    <path d="M104 106 L120 64" stroke="#F8FAFC" stroke-opacity="0.16" stroke-width="3" />
+    <!-- Helmet grill hint -->
+    <path d="M28 28 L46 32 L44 48 L28 46" stroke="#B7F34A" stroke-opacity="0.28" stroke-width="2" />
+  </g>
+
+  <!-- Glowing cricket ball -->
+  <circle cx="1240" cy="474" r="22" fill="#B7F34A" fill-opacity="0.45" filter="url(#ballGlow)" />
+  <circle cx="1240" cy="474" r="9" fill="#F2FFD4" />
+  <circle cx="1237" cy="471" r="3" fill="#FFFFFF" />
+
+  <!-- Ambient bokeh lights -->
+  <g fill="#D3F98B">
+    <circle cx="990" cy="488" r="2.5" fill-opacity="0.5" />
+    <circle cx="1084" cy="462" r="2" fill-opacity="0.4" />
+    <circle cx="1180" cy="430" r="3" fill-opacity="0.45" />
+    <circle cx="1420" cy="442" r="2.5" fill-opacity="0.5" />
+    <circle cx="1510" cy="490" r="2" fill-opacity="0.35" />
+    <circle cx="880" cy="512" r="2" fill-opacity="0.4" />
+  </g>
+  <g fill="#C7B6FF">
+    <circle cx="940" cy="440" r="2" fill-opacity="0.45" />
+    <circle cx="1290" cy="418" r="2.5" fill-opacity="0.4" />
+    <circle cx="1480" cy="400" r="2" fill-opacity="0.4" />
+  </g>
+</svg>
