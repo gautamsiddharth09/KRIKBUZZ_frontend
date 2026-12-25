@@ -22,10 +22,10 @@ The backend defaults to `http://localhost:5000`. No secrets are required on the 
 
 | Variable | Default | Purpose |
 | --- | --- | --- |
-| `VITE_API_URL` | `http://localhost:5000` | Axios `baseURL`; no trailing slash |
-| `VITE_WS_URL` | `http://localhost:5000` | Socket.IO server URL (native `/ws` uses `ws://` on the same host) |
+| `VITE_API_URL` | `--` | Axios `baseURL`; no trailing slash |
+| `VITE_WS_URL` | `--` | Socket.IO server URL (native `/ws` uses `ws://` on the same host) |
 
-`VITE_*` variables are inlined into the bundle **at build time** by Vite. Changing them requires a rebuild and redeploy. Only `VITE_*` values are exposed to the browser — never put `GEMINI_API_KEY`, `JWT_SECRET`, or any private credential here. `.env`, `.env.*`, `node_modules/` and `dist/` are ignored by `frontend/.gitignore`.
+
 
 ## Scripts
 
