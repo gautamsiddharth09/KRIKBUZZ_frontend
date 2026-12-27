@@ -25,11 +25,12 @@ export default function PredictionsPage() {
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="eyebrow">Prediction league</p>
-          <h1 className="mt-1 font-display text-3xl font-extrabold tracking-tight text-body sm:text-4xl">
-            Read the over. <span className="text-gradient-lime">Own the moment.</span>
-          </h1>
+        <h1 className="mt-1 whitespace-nowrap font-display text-[clamp(15px,4.5vw,36px)] font-extrabold tracking-tight text-body">
+  Read the over.{" "}
+  <span className="text-gradient-lime">Own the moment.</span>
+</h1>
           <p className="mt-2 max-w-2xl text-sm text-muted">
-            Predict how many runs will come off the next over. One entry per over, locked as soon as the over begins.
+            Predict next-over runs. One entry per over, locked.
           </p>
         </div>
         <Link to="/match/demo"><Button variant="secondary" size="sm">Open match centre <ArrowRight className="h-4 w-4" /></Button></Link>

@@ -132,7 +132,7 @@ export default function MatchCentrePage() {
         <div className="flex flex-wrap items-center gap-2">
           
           <MatchStatus match={current} scoreboard={board} />
-          <MetroStatusBar matchId={matchId} />
+         
           {isAdmin && (
             <div className="flex items-center gap-1 rounded-xl border border-warning/30 bg-warning/[0.06] p-1">
               <SlidersHorizontal className="ml-1.5 h-3.5 w-3.5 text-warning" aria-hidden="true" />

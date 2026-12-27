@@ -65,7 +65,7 @@ export default function CommentaryTimeline({ matchId = 'demo', limit = 12 }) {
     <Card>
       <CardHeader
         title="Live Cricket Feed"
-        subtitle="Live timeline with verified AI notes"
+        subtitle=""
         icon={MessageSquareText}
         action={
           pool.length > limit ? (
