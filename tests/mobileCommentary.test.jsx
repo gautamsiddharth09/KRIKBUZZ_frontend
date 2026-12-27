@@ -74,7 +74,7 @@ function renderPage() {
 
 /** Assert no ancestor between the commentary card and the layout grid hides it on mobile. */
 function assertVisibleOnMobile(getByText) {
-  let node = getByText('Ball-by-ball commentary').closest('.surface');
+  let node = getByText('Live Cricket Feed').closest('.surface');
   while (node && !node.className?.includes('lg:grid-cols')) {
     expect(node.className).not.toMatch(/(^|\s)hidden(\s|$)/);
     expect(node.className).not.toMatch(/hidden\s+lg:block/);
@@ -101,7 +101,7 @@ describe('mobile commentary parity', () => {
 
     // Switching away to another tab must not leave commentary visible on mobile.
     fireEvent.click(screen.getByRole('tab', { name: 'Predict' }));
-    const card = screen.getByText('Ball-by-ball commentary').closest('.surface');
+    const card = screen.getByText('Live Cricket Feed').closest('.surface');
     expect(card.parentElement.className).toMatch(/hidden\s+lg:block/);
   });
 });

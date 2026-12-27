@@ -130,7 +130,7 @@ export default function MatchCentrePage() {
           All matches
         </Link>
         <div className="flex flex-wrap items-center gap-2">
-          {current.status === 'live' && <LiveIndicator />}
+          
           <MatchStatus match={current} scoreboard={board} />
           <MetroStatusBar matchId={matchId} />
           {isAdmin && (
